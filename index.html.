@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Forever Journey</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital@0;1&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <style>
+        body { font-family: 'Montserrat', sans-serif; background-color: #fff9f9; color: #4a4a4a; }
+        h1, h2 { font-family: 'Playfair Display', serif; }
+        .hero-gradient { background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=1920&q=80'); background-size: cover; background-position: center; }
+        .typewriter { border-right: 2px solid #800020; white-space: pre-wrap; overflow: hidden; }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <header class="h-screen hero-gradient flex flex-col items-center justify-center text-white text-center px-4">
+        <h1 class="text-5xl md:text-7xl mb-4 italic animate-pulse">To My Forever...</h1>
+        <p class="text-xl md:text-2xl mb-8">Every second led to this moment.</p>
+        
+        <div id="timer" class="flex gap-4 text-center bg-white/20 backdrop-blur-md p-6 rounded-lg">
+            <div><span id="days" class="text-3xl font-bold block">00</span><span class="text-xs uppercase">Days</span></div>
+            <div><span id="hours" class="text-3xl font-bold block">00</span><span class="text-xs uppercase">Hrs</span></div>
+            <div><span id="mins" class="text-3xl font-bold block">00</span><span class="text-xs uppercase">Mins</span></div>
+            <div><span id="secs" class="text-3xl font-bold block">00</span><span class="text-xs uppercase">Secs</span></div>
+        </div>
+    </header>
+
+    <section class="py-20 px-6 max-w-3xl mx-auto text-center">
+        <h2 class="text-4xl text-[#800020] mb-10">From My Heart</h2>
+        <div class="bg-white p-8 md:p-12 shadow-xl rounded-sm border-t-4 border-[#800020]">
+            <p id="love-letter" class="text-lg leading-relaxed italic text-gray-700 typewriter"></p>
+        </div>
+    </section>
+
+    <section class="bg-pink-50 py-16 px-4">
+        <h2 class="text-center text-3xl mb-12 italic text-[#DCAE96]">Our Favorite Moments</h2>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-6xl mx-auto">
+            <div class="h-64 bg-gray-300 rounded overflow-hidden shadow-md"><img src="https://images.unsplash.com/photo-1516589174184-c68526572af0?auto=format&fit=crop&w=400&q=80" class="object-cover h-full w-full hover:scale-110 transition duration-500"></div>
+            <div class="h-64 bg-gray-300 rounded overflow-hidden shadow-md"><img src="https://images.unsplash.com/photo-1522673607200-1648832cee98?auto=format&fit=crop&w=400&q=80" class="object-cover h-full w-full hover:scale-110 transition duration-500"></div>
+            <div class="h-64 bg-gray-300 rounded overflow-hidden shadow-md"><img src="https://images.unsplash.com/photo-1494774157365-9e04c6720e47?auto=format&fit=crop&w=400&q=80" class="object-cover h-full w-full hover:scale-110 transition duration-500"></div>
+            <div class="h-64 bg-gray-300 rounded overflow-hidden shadow-md"><img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=400&q=80" class="object-cover h-full w-full hover:scale-110 transition duration-500"></div>
+        </div>
+    </section>
+
+    <section class="py-32 text-center bg-white">
+        <div class="inline-block p-12 border-2 border-dashed border-[#DCAE96] rounded-full mb-8">
+            <span class="text-6xl">💍</span>
+        </div>
+        <h2 class="text-4xl md:text-6xl text-[#800020] px-4 mb-12">Will you make me the luckiest person in the world?</h2>
+        <div class="flex flex-col md:flex-row justify-center gap-6">
+            <button onclick="celebrate()" class="bg-[#800020] text-white px-12 py-4 rounded-full text-xl hover:bg-black transition-all transform hover:scale-105 shadow-lg">YES!</button>
+            <button id="no-btn" onmouseover="moveNo()" class="border-2 border-gray-300 text-gray-400 px-12 py-4 rounded-full text-xl cursor-default transition-all">No</button>
+        </div>
+        <p id="success-msg" class="hidden mt-8 text-2xl text-[#DCAE96] font-bold italic animate-bounce">I love you forever!</p>
+    </section>
+
+    <footer class="py-10 text-center text-sm text-gray-400">
+        Created for a special Valentine's Day.
+    </footer>
+
+    <script>
+        // 1. Countdown Logic
+        const targetDate = new Date("Feb 14, 2026 00:00:00").getTime();
+        setInterval(() => {
+            const now = new Date().getTime();
+            const diff = targetDate - now;
+            document.getElementById('days').innerText = Math.floor(diff / (1000 * 60 * 60 * 24));
+            document.getElementById('hours').innerText = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            document.getElementById('mins').innerText = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            document.getElementById('secs').innerText = Math.floor((diff % (1000 * 60)) / 1000);
+        }, 1000);
+
+        // 2. Typewriter Effect
+        const letter = "They say life is measured in moments, not minutes. Every moment with you has been a dream come true. From our first coffee to today, you have been my rock, my joy, and my best friend. I can't imagine a single tomorrow without you by my side...";
+        let i = 0;
+        function typeWriter() {
+            if (i < letter.length) {
+                document.getElementById("love-letter").innerHTML += letter.charAt(i);
+                i++;
+                setTimeout(typeWriter, 50);
+            }
+        }
+        window.onload = typeWriter;
+
+        // 3. Celebration Logic
+        function celebrate() {
+            confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 }, colors: ['#800020', '#DCAE96', '#ffffff'] });
+            document.getElementById('success-msg').classList.remove('hidden');
+            document.getElementById('no-btn').style.display = 'none';
+        }
+
+        // 4. Playful "No" Button
+        function moveNo() {
+            const btn = document.getElementById('no-btn');
+            btn.style.position = 'absolute';
+            btn.style.top = Math.random() * 80 + '%';
+            btn.style.left = Math.random() * 80 + '%';
+        }
+    </script>
+</body>
+</html>
